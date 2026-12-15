@@ -509,6 +509,15 @@
       }
     });
 
+    // Subtle page-wide floral petal trail on fine-pointer cursor movement
+    document.addEventListener("pointermove", (e) => {
+      const now = performance.now();
+      if (now - lastTrailAt > 95) {
+        petalController.spawnTrail(e.clientX, e.clientY);
+        lastTrailAt = now;
+      }
+    }, { passive: true });
+
     // Subtle magnetic hover on hero buttons
     document.querySelectorAll("[data-magnetic]").forEach((btn) => {
       btn.addEventListener("pointermove", (e) => {

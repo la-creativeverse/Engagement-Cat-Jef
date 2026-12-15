@@ -94,6 +94,20 @@ a {
   outline-offset: 3px;
 }
 
+/* Custom Floral Botanical Cursor (Desktop fine pointers) */
+@media (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 C6 3 10 6 12 10 C8 9 4 6 2 2 Z' fill='%236C7966' stroke='%232A201B' stroke-width='0.9'/%3E%3Cpath d='M11 11 L21 21' stroke='%236C7966' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(14,14)'%3E%3Ccircle cx='0' cy='-5.5' r='3.6' fill='%23C98556' stroke='%238F532A' stroke-width='0.7'/%3E%3Ccircle cx='5.2' cy='-1.7' r='3.6' fill='%23B67445' stroke='%238F532A' stroke-width='0.7'/%3E%3Ccircle cx='3.2' cy='4.5' r='3.6' fill='%23C98556' stroke='%238F532A' stroke-width='0.7'/%3E%3Ccircle cx='-3.2' cy='4.5' r='3.6' fill='%23B67445' stroke='%238F532A' stroke-width='0.7'/%3E%3Ccircle cx='-5.2' cy='-1.7' r='3.6' fill='%23C98556' stroke='%238F532A' stroke-width='0.7'/%3E%3Ccircle cx='0' cy='0' r='2.6' fill='%232A201B'/%3E%3Ccircle cx='-0.7' cy='-0.7' r='0.7' fill='%23FCF9F4'/%3E%3C/g%3E%3C/svg%3E") 2 2, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  .wax-seal-btn {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M6 4 C10 6 12 9 13 12' stroke='%236C7966' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M6 4 C9 4 12 6 13 9 C10 9 7 7 6 4 Z' fill='%2385947D' stroke='%232A201B' stroke-width='0.8'/%3E%3Cg transform='translate(16,16)'%3E%3Ccircle cx='0' cy='-6.2' r='4.2' fill='%23D99968' stroke='%238F532A' stroke-width='0.8'/%3E%3Ccircle cx='5.9' cy='-1.9' r='4.2' fill='%23B67445' stroke='%238F532A' stroke-width='0.8'/%3E%3Ccircle cx='3.6' cy='5.0' r='4.2' fill='%23D99968' stroke='%238F532A' stroke-width='0.8'/%3E%3Ccircle cx='-3.6' cy='5.0' r='4.2' fill='%23B67445' stroke='%238F532A' stroke-width='0.8'/%3E%3Ccircle cx='-5.9' cy='-1.9' r='4.2' fill='%23D99968' stroke='%238F532A' stroke-width='0.8'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%232A201B'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%23F3D9B5'/%3E%3C/g%3E%3C/svg%3E") 6 4, pointer;
+  }
+}
+
 .page-shell:focus {
   outline: none;
 }
