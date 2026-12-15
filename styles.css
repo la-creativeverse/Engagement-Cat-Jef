@@ -1382,16 +1382,10 @@ a {
   justify-content: center;
   text-align: center;
   filter: drop-shadow(0 18px 34px rgba(56, 36, 22, 0.12));
-  transition: transform 0.35s var(--ease-out-expo), filter 0.35s ease;
 }
 
 .venue-arch--church {
   padding: 40% 25.5% 13%;
-}
-
-.venue-arch:hover {
-  transform: translateY(-4px);
-  filter: drop-shadow(0 24px 40px rgba(56, 36, 22, 0.17));
 }
 
 .corridor-img {
@@ -1472,10 +1466,33 @@ a {
 }
 
 .venue-actions .btn {
+  position: relative;
+  overflow: hidden;
   min-height: 42px;
   min-width: 144px;
   padding: 8px 18px;
   font-size: 0.82rem;
+}
+
+.venue-actions .btn:hover,
+.venue-actions .btn:active {
+  transform: none;
+}
+
+.venue-actions .btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transition: left 0.65s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.venue-actions .btn:hover::after {
+  left: 135%;
 }
 
 /* =========================================================
