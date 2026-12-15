@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Catherin &amp; Jeffin — Betrothal Invitation | 30 Dec 2026</title>
+  <meta name="description"
+    content="With the blessings of family, join Catherin C Raphel &amp; Jeffin C Joy for their Betrothal ceremony on Wednesday, 30 December 2026 at 11:30 AM at Mount Carmel Church, Mundur, followed by lunch at D &amp; D Grand." />
+  <meta name="theme-color" content="#FCF9F4" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23A75D34' stroke='%23FCF9F4' stroke-width='2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23FFFDF9'%3EC%26amp%3BJ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Catherin &amp; Jeffin — Betrothal Invitation" />
+  <meta property="og:description"
+    content="Wednesday, 30 December 2026 • 11:30 AM at Mount Carmel Church, Mundur • Lunch at D &amp; D Grand, Panjamoola, Mundur." />
+  <meta property="og:image" content="assets/floral-bouquet.png" />
+
+  <!-- Google Fonts: Script + Editorial Serif + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="intro-locked">
+  <!-- Subtle handmade cotton-paper grain texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Subtle floating petals & warm gold flecks canvas -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating top-right controls (Audio + Replay Envelope) -->
+  <div class="floating-controls" role="region" aria-label="Invitation controls">
+    <button type="button" id="audioToggleBtn" class="pill-control" aria-pressed="false"
+      aria-label="Toggle gentle background music" title="Toggle gentle background music">
+      <span class="audio-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="pill-control-text" id="audioLabel">Music Off</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       STAGE 0: FULL-SCREEN FOLDED ENVELOPE & WAX SEAL INTRO
+       ========================================================= -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="envelope-stage">
+      <!-- Inner parchment pocket visible as flap lifts -->
+      <div class="envelope-pocket" aria-hidden="true"></div>
+
+      <!-- Left, Right & Bottom Envelope Flaps meeting at center (50%, 50%) -->
+      <div class="envelope-flap envelope-flap--left" aria-hidden="true"></div>
+      <div class="envelope-flap envelope-flap--right" aria-hidden="true"></div>
+      <div class="envelope-flap envelope-flap--bottom" aria-hidden="true">
+        <span class="envelope-tap-hint">Tap wax seal to open invitation</span>
+      </div>
+
+      <!-- Top Pointed Envelope Flap containing Names & Date -->
+      <div class="envelope-flap-wrap" aria-hidden="false">
+        <div class="envelope-flap envelope-flap--top">
+          <div class="envelope-flap-content">
+            <img src="assets/floral-sprig.png" alt="" class="envelope-flap-floral" width="755" height="709"
+              aria-hidden="true" />
+            <p class="envelope-eyebrow">Betrothal Invitation</p>
+            <h1 id="introTitle" class="envelope-names">
+              <span class="script-name">Catherin</span>
+              <span class="envelope-amp">&amp;</span>
+              <span class="script-name">Jeffin</span>
+            </h1>
+            <p class="envelope-date">30 . 12 . 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hairline Fold Creases converging at center -->
+      <svg class="envelope-creases" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="12" x2="50" y2="51.5" />
+        <line x1="100" y1="12" x2="50" y2="51.5" />
+        <line x1="0" y1="100" x2="50" y2="48.5" />
+        <line x1="100" y1="100" x2="50" y2="48.5" />
+      </svg>
+
+      <!-- Wax Seal placed directly at the intersection of all 4 folds -->
+      <button type="button" id="openInviteBtn" class="wax-seal-btn" aria-label="Tap wax seal to open invitation">
+        <span class="wax-seal-glow" aria-hidden="true"></span>
+        <img src="assets/wax-seal.png" alt="C &amp; J terracotta wax seal" class="wax-seal-img" width="480"
+          height="477" />
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SINGLE-PAGE INVITATION CONTENT
+       ========================================================= -->
+  <main id="mainContent" class="page-shell" tabindex="-1">
+
+    <!-- SECTION 1: FULL-BLEED INTERACTIVE HERO -->
+    <section id="hero" class="hero-section">
+      <!-- Interactive cursor warm glow -->
+      <div class="hero-cursor-glow" id="heroCursorGlow" aria-hidden="true"></div>
+
+      <!-- Full-bleed botanical watercolor corners with scroll & cursor parallax -->
+      <div class="floral-layer floral-layer--top-left" data-parallax="0.12" data-cursor-depth="-22" aria-hidden="true">
+        <img src="assets/floral-sprig.png" alt="" class="floral-sway" width="755" height="709" />
+      </div>
+      <div class="floral-layer floral-layer--bottom-right" data-parallax="-0.1" data-cursor-depth="24"
+        aria-hidden="true">
+        <img src="assets/floral-sprig.png" alt="" class="floral-sway-reverse" width="755" height="709" />
+      </div>
+
+      <div class="hero-canvas">
+        <blockquote class="scripture-quote reveal" data-reveal data-cursor-depth="6">
+          “He has made everything beautiful in its time”
+          <cite class="scripture-ref">(Eccl 3:11)</cite>
+        </blockquote>
+
+        <div class="hero-bouquet-wrap reveal" data-reveal="bloom" data-cursor-depth="-14" data-tilt="true">
+          <img src="assets/floral-bouquet.png" alt="Watercolor terracotta and ivory anemone floral bouquet"
+            class="hero-bouquet floral-sway" width="579" height="960" />
+        </div>
+
+        <div class="hero-title-group reveal" data-reveal data-cursor-depth="10">
+          <p class="section-kicker">Together with their families</p>
+          <h2 class="couple-display" aria-label="Catherin and Jeffin">
+            <span class="couple-amp-bg" data-cursor-depth="-16" aria-hidden="true">&amp;</span>
+            <span class="couple-name-line">Catherin C Raphel</span>
+            <span class="couple-name-sub">and</span>
+            <span class="couple-name-line">Jeffin C Joy</span>
+          </h2>
+          <p class="hero-date-line">
+            <span>Wednesday, 30 December 2026</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span>11:30 AM</span>
+          </p>
+        </div>
+
+        <!-- Quick Actions in Hero -->
+        <div class="hero-actions reveal" data-reveal data-cursor-depth="12">
+          <a href="#locations" class="btn btn-primary" data-magnetic>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z" />
+              <circle cx="12" cy="9.8" r="2.3" />
+            </svg>
+            <span>Get Directions</span>
+          </a>
+          <a href="#countdown" class="btn btn-outline" data-magnetic>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <rect x="3" y="4" width="18" height="17" rx="2.5" />
+              <path d="M8 2v4M16 2v4M3 10h18" />
+            </svg>
+            <span>Save Date</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#countdown" class="scroll-cue" aria-label="Scroll to countdown">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- SECTION 2: LIVE DATE COUNTER & CALENDAR -->
+    <section id="countdown" class="section countdown-section">
+      <img src="assets/floral-sprig.png" alt="" class="section-sprig section-sprig--right" aria-hidden="true"
+        width="755" height="709" />
+      <div class="container">
+        <header class="section-header reveal" data-reveal>
+          <p class="section-kicker">Counting Down to Forever</p>
+          <h2 class="section-title">The Betrothal Day</h2>
+          <p class="section-subtitle" id="countdownStatusText">
+            Until we gather in prayer and celebration at Mount Carmel Church, Mundur
+          </p>
+        </header>
+
+        <div class="countdown-grid reveal" data-reveal="stagger" role="timer" aria-live="off"
+          aria-label="Countdown to Betrothal on December 30, 2026 at 11:30 AM IST">
+          <div class="time-tile">
+            <span class="time-value" id="cdDays">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-tile">
+            <span class="time-value" id="cdHours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-tile">
+            <span class="time-value" id="cdMinutes">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-tile">
+            <span class="time-value" id="cdSeconds">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+
+        <p class="timezone-note reveal" data-reveal>
+          Wednesday, 30 December 2026 • 11:30 AM IST (Thrissur, Kerala)
+        </p>
+
+        <div class="calendar-actions reveal" data-reveal>
+          <a id="googleCalBetrothal"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Betrothal%20of%20Catherin%20%26%20Jeffin&dates=20261230T060000Z/20261230T093000Z&details=Betrothal%20ceremony%20of%20Catherin%20C%20Raphel%20%26%20Jeffin%20C%20Joy%20at%20Mount%20Carmel%20Church%2C%20Mundur%20at%2011%3A30%20AM%2C%20followed%20by%20Lunch%20at%20D%20%26%20D%20Grand%2C%20Panjamoola%2C%20Mundur.&location=Our%20Lady%20Of%20Mount%20Carmel%20Church%2C%20Mundur%2C%20Anjur%2C%20Kerala%20680546"
+            target="_blank" rel="noopener noreferrer" class="btn btn-soft">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <rect x="3" y="4" width="18" height="17" rx="2.5" />
+              <path d="M8 2v4M16 2v4M3 10h18M12 14v4M10 16h4" />
+            </svg>
+            <span>Add to Google Calendar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botanical Crest Section Divider -->
+    <div class="crest-divider reveal" data-reveal aria-hidden="true">
+      <span></span>
+      <span class="crest-monogram">C &amp; J</span>
+      <span></span>
+    </div>
+
+    <!-- SECTION 3: FORMAL INVITATION & FAMILIES (ALL PDF DETAILS) -->
+    <section id="details" class="section invitation-section">
+      <div class="container">
+        <article class="invitation-card reveal" data-reveal="bloom">
+          <img src="assets/floral-sprig.png" alt="" class="card-corner-floral card-corner-floral--tl" aria-hidden="true"
+            width="755" height="709" />
+          <img src="assets/floral-sprig.png" alt="" class="card-corner-floral card-corner-floral--br" aria-hidden="true"
+            width="755" height="709" />
+
+          <div class="invitation-card-inner">
+            <p class="card-scripture">
+              “He has made everything beautiful in its time” <span>(Eccl 3:11)</span>
+            </p>
+
+            <!-- Bride's Family -->
+            <div class="family-block">
+              <p class="family-label">Bride’s Family</p>
+              <p class="family-parents">Mr (Late) Raphel C T &amp; Mrs Pushpa Raphel</p>
+              <p class="family-address">Chittattukara House, P.O Peramangalam, Mundur</p>
+              <!-- <p class="family-address">
+                Thrissur • Ph:
+                <a href="tel:+919495463102" class="inline-tel">9495463102</a>
+              </p> -->
+            </div>
+
+            <p class="invite-prose">
+              Cordially invite your esteemed presence &amp; prayers with family on the auspicious occasion of Betrothal
+              ceremony of our daughter
+            </p>
+
+            <!-- Couple Names -->
+            <div class="invite-couple">
+              <span class="invite-amp-watermark" aria-hidden="true">&amp;</span>
+              <h3 class="invite-script-name">Catherin C Raphel</h3>
+              <h3 class="invite-script-name">Jeffin C Joy</h3>
+            </div>
+
+            <!-- Groom's Family -->
+            <div class="family-block">
+              <p class="family-label">Groom’s Family</p>
+              <p class="family-parents">S/o Mr. Joy C J &amp; Mrs. Daisy Joy</p>
+              <p class="family-address">Chirayath House, P.O. Chittilappilly, Thrissur</p>
+            </div>
+
+            <p class="deo-volente">which will <em>Deo Volente</em> be solemnized on</p>
+
+            <!-- Summary strip: 2-col compact on mobile, 3-col on desktop -->
+            <div class="ceremony-strip" data-reveal="stagger">
+              <div class="ceremony-strip-col ceremony-strip-col--date">
+                <span class="strip-day">Wednesday</span>
+                <strong class="strip-date-num">30</strong>
+                <span class="strip-month">December 2026</span>
+              </div>
+
+              <div class="ceremony-strip-col ceremony-strip-col--mid">
+                <!-- Church silhouette icon inspired by the PDF -->
+                <svg class="church-svg" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M32 4v8M28.5 7.5h7" />
+                  <path d="M32 12l-9 11v27h18V23l-9-11z" />
+                  <path d="M23 30L10 37v13h13M41 30l13 7v13H41" />
+                  <path d="M28.5 50v-9a3.5 3.5 0 0 1 7 0v9" />
+                  <circle cx="32" cy="24" r="2.2" />
+                  <path d="M6 50h52" />
+                </svg>
+                <span class="strip-venue">Mount Carmel Church</span>
+                <span class="strip-meta">Mundur @ 11:30 AM</span>
+              </div>
+
+              <div class="ceremony-strip-col ceremony-strip-col--lunch">
+                <span class="strip-lunch">Lunch</span>
+                <span class="strip-at">@</span>
+                <span class="strip-venue">D &amp; D Grand</span>
+                <span class="strip-meta">Panjamoola, Mundur</span>
+              </div>
+            </div>
+
+            <!-- Botanical Hairline Divider -->
+            <div class="floral-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="18" cy="9" r="2.2" fill="currentColor" />
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="sharing-happiness">
+              Sharing the happiness: <strong>Freddy C Raphel</strong>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VENUES & TURN-BY-TURN MAP DIRECTIONS -->
+    <section id="locations" class="section locations-section">
+      <div class="container">
+        <header class="section-header reveal" data-reveal>
+          <p class="section-kicker">Venues &amp; Navigation</p>
+          <h2 class="section-title">Celebrate With Us</h2>
+          <p class="section-subtitle">
+            Tap “Directions” on either venue to launch Google Maps directly in turn-by-turn navigation mode.
+          </p>
+        </header>
+
+        <div class="locations-grid">
+          <!-- Venue 1: Watercolor Church Corridor Arch -->
+          <article class="venue-arch venue-arch--church reveal" data-reveal="arch-rise">
+            <img src="assets/arch-church.png" alt="" class="corridor-img" width="744" height="962" aria-hidden="true" />
+
+            <div class="venue-arch-inner">
+              <div class="venue-meta-header">
+                <span class="venue-step">01 • Betrothal Ceremony</span>
+                <span class="venue-time">11:30 AM</span>
+              </div>
+
+              <h3 class="venue-name">Mount Carmel Church, Mundur</h3>
+              <p class="venue-official">Our Lady of Mount Carmel Church</p>
+              <p class="venue-address">
+                Thrissur–Kuttippuram Road, Mundur–Kottekkad Rd, Anjur, Kerala 680546
+              </p>
+
+              <div class="venue-actions">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Our+Lady+Of+Mount+Carmel+Church,+Mundur,+Anjur,+Kerala+680546&travelmode=driving"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    aria-hidden="true">
+                    <path d="M3 11l18-8-8 18-2.5-7.5L3 11z" />
+                  </svg>
+                  <span>Directions</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Venue 2: Watercolor Grand Hall Corridor Arch -->
+          <article class="venue-arch venue-arch--hall reveal" data-reveal="arch-rise">
+            <img src="assets/arch-hall.png" alt="" class="corridor-img" width="732" height="980" aria-hidden="true" />
+
+            <div class="venue-arch-inner">
+              <div class="venue-meta-header">
+                <span class="venue-step">02 • Betrothal Lunch</span>
+                <span class="venue-time">After Ceremony</span>
+              </div>
+
+              <h3 class="venue-name">D &amp; D Grand,<br>Panjamoola</h3>
+              <p class="venue-official">D &amp; D Grande Auditorium</p>
+              <p class="venue-address">
+                Panjamoola, Medical College Road, Mundur, Anjur, Kerala 680541
+              </p>
+
+              <div class="venue-actions">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=D+%26+D+Grande,+Medical+College+Road,+Mundur,+Anjur,+Kerala+680541&travelmode=driving"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    aria-hidden="true">
+                    <path d="M3 11l18-8-8 18-2.5-7.5L3 11z" />
+                  </svg>
+                  <span>Directions</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SAVE THE DATE — HOLY MATRIMONY -->
+    <section id="wedding" class="section wedding-section">
+      <img src="assets/floral-sprig.png" alt="" class="section-sprig section-sprig--left" aria-hidden="true" width="755"
+        height="709" />
+      <div class="container">
+        <article class="wedding-card reveal" data-reveal="bloom">
+          <p class="section-kicker">Save the Date • Holy Matrimony</p>
+          <h2 class="wedding-title">The Marriage Ceremony</h2>
+          <p class="wedding-text">
+            Marriage will <em>Deo Volente</em> be solemnised at
+            <strong>St. Rita’s Church, Chittilappilly</strong>
+            on <strong>Sunday, 3rd January 2027 at 12:05 PM</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-names">Catherin &amp; Jeffin</p>
+        <p class="footer-meta">30 December 2026 • Mundur, Thrissur</p>
+        <!-- <button type="button" id="replayIntroBtn" class="btn-link">
+          Replay Envelope Opening
+        </button> -->
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Quick-Navigation Bar (Thumb Zone Priority) -->
+  <nav class="mobile-dock" aria-label="Quick sections">
+    <a href="#countdown" class="dock-link" data-section="countdown">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2.5 2.5M9 2h6" />
+      </svg>
+      <span>Countdown</span>
+    </a>
+    <a href="#details" class="dock-link" data-section="details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 5h16v14H4z" />
+        <path d="M4 7l8 6 8-6" />
+      </svg>
+      <span>Invite</span>
+    </a>
+    <a href="#locations" class="dock-link" data-section="locations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z" />
+        <circle cx="12" cy="9.8" r="2.2" />
+      </svg>
+      <span>Directions</span>
+    </a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
