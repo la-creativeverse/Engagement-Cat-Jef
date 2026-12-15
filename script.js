@@ -509,14 +509,57 @@
       }
     });
 
-    // Subtle page-wide floral petal trail on fine-pointer cursor movement
+    // Smooth botanical halo follower + subtle page-wide petal trail
+    const floralCursor = document.getElementById("floralCursor");
+    let haloX = window.innerWidth / 2;
+    let haloY = window.innerHeight / 2;
+    let targetHaloX = haloX;
+    let targetHaloY = haloY;
+    let haloRaf = null;
+
+    function tickHalo() {
+      haloX += (targetHaloX - haloX) * 0.18;
+      haloY += (targetHaloY - haloY) * 0.18;
+      if (floralCursor) {
+        floralCursor.style.transform = `translate3d(${haloX.toFixed(1)}px, ${haloY.toFixed(1)}px, 0)`;
+      }
+      if (Math.abs(targetHaloX - haloX) > 0.3 || Math.abs(targetHaloY - haloY) > 0.3) {
+        haloRaf = window.requestAnimationFrame(tickHalo);
+      } else {
+        haloRaf = null;
+      }
+    }
+
     document.addEventListener("pointermove", (e) => {
+      targetHaloX = e.clientX;
+      targetHaloY = e.clientY;
+      if (floralCursor) {
+        floralCursor.classList.add("is-visible");
+        const interactive = e.target && e.target.closest("a, button, [role='button'], .wax-seal-btn");
+        floralCursor.classList.toggle("is-hovering", Boolean(interactive));
+      }
+      if (!haloRaf) {
+        haloRaf = window.requestAnimationFrame(tickHalo);
+      }
+
       const now = performance.now();
       if (now - lastTrailAt > 95) {
         petalController.spawnTrail(e.clientX, e.clientY);
         lastTrailAt = now;
       }
     }, { passive: true });
+
+    document.addEventListener("pointerdown", () => {
+      if (floralCursor) floralCursor.classList.add("is-clicking");
+    }, { passive: true });
+
+    document.addEventListener("pointerup", () => {
+      if (floralCursor) floralCursor.classList.remove("is-clicking");
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      if (floralCursor) floralCursor.classList.remove("is-visible");
+    });
 
     // Subtle magnetic hover on hero buttons
     document.querySelectorAll("[data-magnetic]").forEach((btn) => {
