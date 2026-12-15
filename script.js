@@ -518,8 +518,8 @@
     let haloRaf = null;
 
     function tickHalo() {
-      haloX += (targetHaloX - haloX) * 0.18;
-      haloY += (targetHaloY - haloY) * 0.18;
+      haloX += (targetHaloX - haloX) * 0.32;
+      haloY += (targetHaloY - haloY) * 0.32;
       if (floralCursor) {
         floralCursor.style.transform = `translate3d(${haloX.toFixed(1)}px, ${haloY.toFixed(1)}px, 0)`;
       }

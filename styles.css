@@ -100,6 +100,11 @@ a {
 }
 
 @media (pointer: fine) and (hover: hover) {
+  html,
+  html * {
+    cursor: none !important;
+  }
+
   .floral-cursor {
     position: fixed;
     top: 0;
@@ -108,7 +113,7 @@ a {
     height: 34px;
     margin: -17px 0 0 -17px;
     border-radius: 50%;
-    border: 1px solid rgba(182, 116, 69, 0.48);
+    border: 1px solid rgba(182, 116, 69, 0.52);
     background: radial-gradient(circle, rgba(212, 188, 159, 0.14), transparent 70%);
     pointer-events: none;
     z-index: 95;
@@ -118,6 +123,19 @@ a {
     justify-content: flex-end;
     will-change: transform, opacity;
     transition: opacity 0.25s ease, width 0.28s var(--ease-out-expo), height 0.28s var(--ease-out-expo), margin 0.28s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .floral-cursor::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4.5px;
+    height: 4.5px;
+    margin: -2.25px 0 0 -2.25px;
+    border-radius: 50%;
+    background: var(--copper-deep);
+    transition: transform 0.25s var(--ease-out-expo), background-color 0.25s ease;
   }
 
   .floral-cursor.is-visible {
@@ -138,6 +156,11 @@ a {
     margin: -24px 0 0 -24px;
     border-color: rgba(143, 83, 42, 0.72);
     background: radial-gradient(circle, rgba(182, 116, 69, 0.16), transparent 72%);
+  }
+
+  .floral-cursor.is-hovering::after {
+    transform: scale(1.35);
+    background: var(--sage);
   }
 
   .floral-cursor.is-hovering .floral-cursor-sprout {
