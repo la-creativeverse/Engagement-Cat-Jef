@@ -1054,7 +1054,7 @@ a {
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: clamp(6px, 2vw, 12px);
   max-width: 640px;
   margin: 0 auto;
 }
@@ -1063,10 +1063,12 @@ a {
   background: var(--card-ivory);
   border: 1px solid var(--gold-line);
   border-radius: var(--radius-md);
-  padding: clamp(14px, 3.5vw, 22px) 6px;
+  padding: clamp(12px, 3vw, 22px) 4px;
   text-align: center;
   box-shadow: 0 12px 28px -20px rgba(42, 32, 27, 0.28);
   position: relative;
+  overflow: hidden;
+  min-width: 0;
 }
 
 .time-tile::after {
@@ -1082,7 +1084,7 @@ a {
   display: block;
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(1.85rem, 7vw, 3.1rem);
+  font-size: clamp(1.5rem, 6.2vw, 3.1rem);
   font-weight: 600;
   line-height: 1.05;
   color: var(--copper-deep);
@@ -1108,9 +1110,9 @@ a {
   display: block;
   margin-top: 6px;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: clamp(0.52rem, 2.15vw, 0.7rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: clamp(0.03em, 0.25vw, 0.14em);
   text-transform: uppercase;
   color: var(--ink-muted);
 }
